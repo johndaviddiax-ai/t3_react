@@ -12,7 +12,6 @@ import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
 import AuthLayout from '../shared/components/AuthLayout.jsx'
 import PasswordField from '../shared/components/PasswordField.jsx'
-import RoleSelector from '../shared/components/RoleSelector.jsx'
 import { useAuth } from '../shared/auth/useAuth.jsx'
 import { useForm } from '../shared/hooks/useForm.jsx'
 import {
@@ -33,7 +32,7 @@ const validate = (v) => ({
 export const Register = () => {
   const state = useLocation().state ?? {}
   const { values, errors, handleChange, handleBlur, handleSubmit } = useForm(
-    { role: state.role ?? 'cliente', name: '', email: state.email ?? '', password: '', confirm: '', terms: false },
+    { name: '', email: state.email ?? '', password: '', confirm: '', terms: false },
     validate,
   )
 
@@ -42,16 +41,16 @@ export const Register = () => {
   const [registerError, setRegisterError] = useState('')
 
   // Al registrarse, la persona debe iniciar sesión después.
-    const onValid = async (data) => {
+  const onValid = async (data) => {
     const result = await register(data)
     if (!result.ok) return setRegisterError(result.error)
-    navigate('/login', { replace: true, state: { registered: true, email: data.email, role: data.role } })
+    navigate('/login', { replace: true, state: { registered: true, email: data.email } })
   }
 
   return (
     <AuthLayout
       title="Crea tu cuenta"
-      subtitle="Elige tu tipo de cuenta y completa tus datos."
+      subtitle="Completa tus datos para crear tu cuenta."
       footer={
         <Typography variant="body2">
           ¿Ya tienes cuenta?{' '}
@@ -66,7 +65,6 @@ export const Register = () => {
           <Alert severity="info">No encontramos una cuenta con ese correo. Crea una para continuar.</Alert>
         )}
         {registerError && <Alert severity="warning">{registerError}</Alert>}
-        <RoleSelector value={values.role} onChange={handleChange} />
         <TextField
           label="Nombre completo"
           name="name"

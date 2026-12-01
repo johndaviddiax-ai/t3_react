@@ -10,7 +10,6 @@ import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
 import AuthLayout from '../shared/components/AuthLayout.jsx'
 import PasswordField from '../shared/components/PasswordField.jsx'
-import RoleSelector from '../shared/components/RoleSelector.jsx'
 import { useAuth } from '../shared/auth/useAuth.jsx'
 import { dashboardPath } from '../shared/auth/paths.jsx'
 import { useForm } from '../shared/hooks/useForm.jsx'
@@ -27,18 +26,18 @@ export const Login = () => {
   const state = useLocation().state ?? {}
   const [loginError, setLoginError] = useState('')
   const { values, errors, handleChange, handleBlur, handleSubmit } = useForm(
-    { role: state.role ?? 'cliente', email: state.email ?? '', password: '', remember: false },
+    { email: state.email ?? '', password: '', remember: false },
     validate,
   )
 
   if (user) return <Navigate to={dashboardPath(user.role)} replace />
 
-    const onValid = async (data) => {
+  const onValid = async (data) => {
     const result = await login(data)
     if (result.ok) return navigate(dashboardPath(result.user.role), { replace: true })
     // Sin cuenta: se envía al registro con los datos ya escritos.
     if (result.code === 'not_found') {
-      return navigate('/register', { state: { email: data.email, role: data.role, notFound: true } })
+      return navigate('/register', { state: { email: data.email, notFound: true } })
     }
     setLoginError(result.error)
   }
@@ -46,7 +45,7 @@ export const Login = () => {
   return (
     <AuthLayout
       title="Iniciar sesión"
-      subtitle="Elige tu tipo de cuenta e ingresa tus datos."
+      subtitle="Ingresa tus datos para continuar."
       footer={
         <>
           <Typography variant="body2">
@@ -55,11 +54,8 @@ export const Login = () => {
               Regístrate
             </Link>
           </Typography>
-          <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
-            Demo cliente: cliente@dulceantojo.com / Cliente123
-          </Typography>
-          <Typography variant="body2" color="text.secondary">
-            Demo admin: admin@dulceantojo.com / Admin123
+          <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 2 }}>
+            © 2026 Dulce Antojo · Hecho con cariño y mucho azúcar
           </Typography>
         </>
       }
@@ -67,7 +63,6 @@ export const Login = () => {
       <Box component="form" noValidate onSubmit={handleSubmit(onValid)} sx={{ display: 'grid', gap: 2 }}>
         {state.registered && <Alert severity="success">Cuenta creada. Ahora inicia sesión.</Alert>}
         {loginError && <Alert severity="error">{loginError}</Alert>}
-        <RoleSelector value={values.role} onChange={handleChange} />
         <TextField
           label="Correo electrónico"
           name="email"

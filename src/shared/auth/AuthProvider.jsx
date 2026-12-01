@@ -25,16 +25,12 @@ export const AuthProvider = ({ children }) => {
   // "Recordarme" guarda la sesión en localStorage; si no, solo dura la pestaña.
   const [user, setUser] = useState(() => read(localStorage, SESSION_KEY, null) ?? read(sessionStorage, SESSION_KEY, null))
 
-  const login = async ({ email, password, role, remember }) => {
+  // El rol (admin o cliente) lo decide el backend según la base de datos.
+  const login = async ({ email, password, remember }) => {
     const res = await api('/api/login', { email, password })
     if (!res.ok) return { ok: false, code: res.data.code, error: res.data.error }
 
     const found = res.data.user
-    if (found.role !== role) {
-      const label = found.role === 'admin' ? 'Administrador' : 'Cliente'
-      return { ok: false, code: 'wrong_role', error: `Esta cuenta es de tipo ${label}. Cambia el rol e inténtalo de nuevo` }
-    }
-
     safe(() => (remember ? localStorage : sessionStorage).setItem(SESSION_KEY, JSON.stringify(found)))
     setUser(found)
     return { ok: true, user: found }

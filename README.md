@@ -11,7 +11,7 @@ Aplicación web de una dulcería artesanal con **inicio de sesión real**: el fr
 - **Aplicación:** https://t3react-kappa.vercel.app
 - **Repositorio del front:** https://github.com/johndaviddiax-ai/t3_react
 - **Repositorio del backend:** https://github.com/johndaviddiax-ai/reactback
-- **API:** `https://TU-API.onrender.com` *(reemplaza por la URL de tu servicio en Render)*
+- **API:** https://t3-reactback.onrender.com/
 
 > El backend está en el plan gratuito de Render: si lleva un rato sin uso, la primera petición puede tardar cerca de un minuto en responder.
 
@@ -166,9 +166,3 @@ frontend/
         ├── utils/          validators
         └── theme.jsx       tema de Material UI
 ```
-
-## 📌 Pendiente
-
-- Recuperar contraseña: la pantalla existe, pero aún no envía correos.
-- Los paneles muestran datos de ejemplo; falta conectarlos a las tablas de la base de datos.
-- Sesión con tokens (JWT) para proteger rutas del backend.

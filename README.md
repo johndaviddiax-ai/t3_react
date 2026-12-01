@@ -10,7 +10,7 @@ Aplicación web de una dulcería artesanal con **inicio de sesión real**: el fr
 
 - **Aplicación:** https://t3react-kappa.vercel.app
 - **Repositorio del front:** https://github.com/johndaviddiax-ai/t3_react
-- **Repositorio del backend:** https://github.com/johndaviddiax-ai/reactback
+- **Repositorio del backend:** https://github.com/johndaviddiax-ai/t3_reactback
 - **API:** https://t3-reactback.onrender.com/
 
 > El backend está en el plan gratuito de Render: si lleva un rato sin uso, la primera petición puede tardar cerca de un minuto en responder.

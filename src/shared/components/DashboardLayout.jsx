@@ -14,6 +14,7 @@ import ListItemText from '@mui/material/ListItemText'
 import Toolbar from '@mui/material/Toolbar'
 import Typography from '@mui/material/Typography'
 import { useAuth } from '../auth/useAuth.jsx'
+import Footer from './Footer.jsx'
 import MenuIcon from '@mui/icons-material/Menu'
 import CookieIcon from '@mui/icons-material/Cookie'
 import DashboardIcon from '@mui/icons-material/Dashboard'
@@ -82,6 +83,8 @@ export const DashboardLayout = ({ role, children }) => {
 
   return (
     <Box sx={{ display: 'flex' }}>
+      <title>{`Panel ${roleLabel[role].toLowerCase()} | Dulce Antojo`}</title>
+      <meta name="robots" content="noindex" />
       <AppBar
         position="fixed"
         color="inherit"
@@ -134,9 +137,12 @@ export const DashboardLayout = ({ role, children }) => {
         </Drawer>
       </Box>
 
-      <Box component="main" sx={{ flexGrow: 1, minWidth: 0, p: { xs: 2, sm: 3 } }}>
-        <Toolbar />
-        {children}
+      <Box sx={{ flexGrow: 1, minWidth: 0, minHeight: '100svh', display: 'flex', flexDirection: 'column' }}>
+        <Box component="main" sx={{ flexGrow: 1, p: { xs: 2, sm: 3 } }}>
+          <Toolbar />
+          {children}
+        </Box>
+        <Footer compact />
       </Box>
     </Box>
   )

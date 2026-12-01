@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://t3react-kappa.vercel.app/sitemap.xml

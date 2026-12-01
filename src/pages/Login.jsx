@@ -54,9 +54,6 @@ export const Login = () => {
               Regístrate
             </Link>
           </Typography>
-          <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 2 }}>
-            © 2026 Dulce Antojo · Hecho con cariño y mucho azúcar
-          </Typography>
         </>
       }
     >

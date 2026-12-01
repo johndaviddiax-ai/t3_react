@@ -3,7 +3,20 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
 
-
+// Limpieza única: la versión anterior registraba un service worker (PWA) que
+// puede dejar páginas viejas en caché. Lo eliminamos para que todos vean la versión nueva.
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker
+    .getRegistrations()
+    .then((registrations) => registrations.forEach((registration) => registration.unregister()))
+    .catch(() => {})
+  if ('caches' in window) {
+    caches
+      .keys()
+      .then((keys) => keys.forEach((key) => caches.delete(key)))
+      .catch(() => {})
+  }
+}
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

@@ -1,4 +1,6 @@
-import { Link as RouterLink } from 'react-router-dom'
+import { useState } from 'react'
+import { Link as RouterLink, useLocation, useNavigate } from 'react-router-dom'
+import Alert from '@mui/material/Alert'
 import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
 import Checkbox from '@mui/material/Checkbox'
@@ -10,13 +12,15 @@ import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
 import AuthLayout from '../shared/components/AuthLayout.jsx'
 import PasswordField from '../shared/components/PasswordField.jsx'
-import { useForm } from '../shared/hooks/useForm.js'
+import RoleSelector from '../shared/components/RoleSelector.jsx'
+import { useAuth } from '../shared/auth/useAuth.jsx'
+import { useForm } from '../shared/hooks/useForm.jsx'
 import {
   validateConfirmPassword,
   validateEmail,
   validateName,
   validateNewPassword,
-} from '../shared/utils/validators.js'
+} from '../shared/utils/validators.jsx'
 
 const validate = (v) => ({
   name: validateName(v.name),
@@ -27,18 +31,27 @@ const validate = (v) => ({
 })
 
 export const Register = () => {
+  const state = useLocation().state ?? {}
   const { values, errors, handleChange, handleBlur, handleSubmit } = useForm(
-    { name: '', email: '', password: '', confirm: '', terms: false },
+    { role: state.role ?? 'cliente', name: '', email: state.email ?? '', password: '', confirm: '', terms: false },
     validate,
   )
 
-  // Esqueleto: aquí iría la llamada al backend.
-  const onValid = () => {}
+  const { register } = useAuth()
+  const navigate = useNavigate()
+  const [registerError, setRegisterError] = useState('')
+
+  // Al registrarse, la persona debe iniciar sesión después.
+    const onValid = async (data) => {
+    const result = await register(data)
+    if (!result.ok) return setRegisterError(result.error)
+    navigate('/login', { replace: true, state: { registered: true, email: data.email, role: data.role } })
+  }
 
   return (
     <AuthLayout
       title="Crea tu cuenta"
-      subtitle="Regístrate para hacer pedidos y ganar puntos dulces."
+      subtitle="Elige tu tipo de cuenta y completa tus datos."
       footer={
         <Typography variant="body2">
           ¿Ya tienes cuenta?{' '}
@@ -49,6 +62,11 @@ export const Register = () => {
       }
     >
       <Box component="form" noValidate onSubmit={handleSubmit(onValid)} sx={{ display: 'grid', gap: 2 }}>
+        {state.notFound && !registerError && (
+          <Alert severity="info">No encontramos una cuenta con ese correo. Crea una para continuar.</Alert>
+        )}
+        {registerError && <Alert severity="warning">{registerError}</Alert>}
+        <RoleSelector value={values.role} onChange={handleChange} />
         <TextField
           label="Nombre completo"
           name="name"

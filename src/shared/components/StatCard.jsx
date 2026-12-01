@@ -1,7 +1,7 @@
 import Box from '@mui/material/Box'
 import Paper from '@mui/material/Paper'
 import Typography from '@mui/material/Typography'
-import { candyTones } from '../theme.js'
+import { candyTones } from '../theme.jsx'
 
 export const StatCard = ({ label, value, Icon, tone = 'pink' }) => {
   const { bg, fg } = candyTones[tone]

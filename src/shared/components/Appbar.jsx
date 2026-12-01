@@ -10,6 +10,8 @@ import MenuIcon from '@mui/icons-material/Menu'
 import Container from '@mui/material/Container'
 import Button from '@mui/material/Button'
 import MenuItem from '@mui/material/MenuItem'
+import { useAuth } from '../auth/useAuth.jsx'
+import { dashboardPath } from '../auth/paths.jsx'
 import CookieIcon from '@mui/icons-material/Cookie'
 
 const pages = [
@@ -20,6 +22,7 @@ const pages = [
 
 export const Appbar = () => {
   const [anchorElNav, setAnchorElNav] = React.useState(null)
+  const { user } = useAuth()
 
   const handleOpenNavMenu = (event) => setAnchorElNav(event.currentTarget)
   const handleCloseNavMenu = () => setAnchorElNav(null)
@@ -55,12 +58,20 @@ export const Appbar = () => {
                   {page.label}
                 </MenuItem>
               ))}
-              <MenuItem component={RouterLink} to="/login" onClick={handleCloseNavMenu}>
-                Iniciar sesión
-              </MenuItem>
-              <MenuItem component={RouterLink} to="/register" onClick={handleCloseNavMenu}>
-                Registrarse
-              </MenuItem>
+              {user ? (
+                <MenuItem component={RouterLink} to={dashboardPath(user.role)} onClick={handleCloseNavMenu}>
+                  Mi panel
+                </MenuItem>
+              ) : (
+                [
+                  <MenuItem key="login" component={RouterLink} to="/login" onClick={handleCloseNavMenu}>
+                    Iniciar sesión
+                  </MenuItem>,
+                  <MenuItem key="register" component={RouterLink} to="/register" onClick={handleCloseNavMenu}>
+                    Registrarse
+                  </MenuItem>,
+                ]
+              )}
             </Menu>
           </Box>
 
@@ -86,12 +97,20 @@ export const Appbar = () => {
           <Box sx={{ flexGrow: { xs: 1, md: 0 } }} />
 
           <Box sx={{ display: { xs: 'none', sm: 'flex' }, gap: 1 }}>
-            <Button component={RouterLink} to="/login" color="inherit">
-              Iniciar sesión
-            </Button>
-            <Button component={RouterLink} to="/register" variant="contained">
-              Registrarse
-            </Button>
+            {user ? (
+              <Button component={RouterLink} to={dashboardPath(user.role)} variant="contained">
+                Mi panel
+              </Button>
+            ) : (
+              <>
+                <Button component={RouterLink} to="/login" color="inherit">
+                  Iniciar sesión
+                </Button>
+                <Button component={RouterLink} to="/register" variant="contained">
+                  Registrarse
+                </Button>
+              </>
+            )}
           </Box>
         </Toolbar>
       </Container>

@@ -5,8 +5,8 @@ import CardActions from '@mui/material/CardActions'
 import CardContent from '@mui/material/CardContent'
 import Typography from '@mui/material/Typography'
 import AddShoppingCartIcon from '@mui/icons-material/AddShoppingCart'
-import { candyTones } from '../theme.js'
-import { formatPrice } from '../data/products.js'
+import { candyTones } from '../theme.jsx'
+import { formatPrice } from '../data/products.jsx'
 
 export const ProductCard = ({ product }) => {
   const { name, text, price, Icon, tone } = product

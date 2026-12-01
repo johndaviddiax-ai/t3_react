@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link as RouterLink } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import AppBar from '@mui/material/AppBar'
 import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
@@ -13,6 +13,7 @@ import ListItemIcon from '@mui/material/ListItemIcon'
 import ListItemText from '@mui/material/ListItemText'
 import Toolbar from '@mui/material/Toolbar'
 import Typography from '@mui/material/Typography'
+import { useAuth } from '../auth/useAuth.jsx'
 import MenuIcon from '@mui/icons-material/Menu'
 import CookieIcon from '@mui/icons-material/Cookie'
 import DashboardIcon from '@mui/icons-material/Dashboard'
@@ -41,6 +42,13 @@ const roleLabel = { cliente: 'Cliente', admin: 'Administrador' }
 export const DashboardLayout = ({ role, children }) => {
   const [open, setOpen] = useState(false)
   const closeDrawer = () => setOpen(false)
+  const { user, logout } = useAuth()
+  const navigate = useNavigate()
+
+  const handleLogout = () => {
+    logout()
+    navigate('/', { replace: true })
+  }
 
   const drawer = (
     <Box sx={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
@@ -62,17 +70,12 @@ export const DashboardLayout = ({ role, children }) => {
         ))}
       </List>
       <Box sx={{ mt: 'auto', p: 2 }}>
-        <Typography variant="caption" color="text.secondary" component="p" sx={{ mb: 1 }}>
-          Vista de demostración
+        <Typography variant="body2" sx={{ fontWeight: 500 }} noWrap>
+          {user.name}
         </Typography>
-        <Button
-          component={RouterLink}
-          to={role === 'admin' ? '/dashboard/cliente' : '/dashboard/admin'}
-          variant="outlined"
-          fullWidth
-        >
-          Ver como {role === 'admin' ? 'cliente' : 'administrador'}
-        </Button>
+        <Typography variant="caption" color="text.secondary" noWrap component="p">
+          {user.email}
+        </Typography>
       </Box>
     </Box>
   )
@@ -104,8 +107,8 @@ export const DashboardLayout = ({ role, children }) => {
             Panel
           </Typography>
           <Chip label={roleLabel[role]} color="primary" size="small" sx={{ mr: 2 }} />
-          <Button component={RouterLink} to="/" color="inherit" startIcon={<LogoutIcon />}>
-            Salir
+          <Button onClick={handleLogout} color="inherit" startIcon={<LogoutIcon />}>
+            Cerrar sesión
           </Button>
         </Toolbar>
       </AppBar>

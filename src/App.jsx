@@ -5,7 +5,9 @@ import { ThemeProvider } from '@mui/material/styles'
 import '@fontsource/roboto/latin-400.css'
 import '@fontsource/roboto/latin-500.css'
 import '@fontsource/roboto/latin-700.css'
-import { theme } from './shared/theme.js'
+import { theme } from './shared/theme.jsx'
+import { AuthProvider } from './shared/auth/AuthProvider.jsx'
+import ProtectedRoute from './shared/auth/ProtectedRoute.jsx'
 import Landing from './pages/Landing.jsx'
 
 // Las demás pantallas se cargan solo cuando se visitan (mejor rendimiento).
@@ -19,20 +21,36 @@ function App() {
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />
-      <BrowserRouter>
-        <Suspense fallback={null}>
-          <Routes>
-            <Route path="/" element={<Landing />} />
-            <Route path="/login" element={<Login />} />
-            <Route path="/register" element={<Register />} />
-            <Route path="/recover" element={<Recover />} />
-            <Route path="/dashboard" element={<Navigate to="/dashboard/cliente" replace />} />
-            <Route path="/dashboard/cliente" element={<DashboardCliente />} />
-            <Route path="/dashboard/admin" element={<DashboardAdmin />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-        </Suspense>
-      </BrowserRouter>
+      <AuthProvider>
+        <BrowserRouter>
+          <Suspense fallback={null}>
+            <Routes>
+              <Route path="/" element={<Landing />} />
+              <Route path="/login" element={<Login />} />
+              <Route path="/register" element={<Register />} />
+              <Route path="/recover" element={<Recover />} />
+              <Route path="/dashboard" element={<Navigate to="/dashboard/cliente" replace />} />
+              <Route
+                path="/dashboard/cliente"
+                element={
+                  <ProtectedRoute role="cliente">
+                    <DashboardCliente />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/dashboard/admin"
+                element={
+                  <ProtectedRoute role="admin">
+                    <DashboardAdmin />
+                  </ProtectedRoute>
+                }
+              />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </Suspense>
+        </BrowserRouter>
+      </AuthProvider>
     </ThemeProvider>
   )
 }

@@ -16,7 +16,7 @@ import PeopleIcon from '@mui/icons-material/People'
 import DashboardLayout from '../../shared/components/DashboardLayout.jsx'
 import StatCard from '../../shared/components/StatCard.jsx'
 import StatusChip from '../../shared/components/StatusChip.jsx'
-import { formatPrice } from '../../shared/data/products.js'
+import { formatPrice } from '../../shared/data/products.jsx'
 
 const orders = [
   { id: '#1045', client: 'Laura Gómez', total: 34000, status: 'Preparando' },

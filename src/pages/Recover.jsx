@@ -6,8 +6,8 @@ import Button from '@mui/material/Button'
 import Link from '@mui/material/Link'
 import TextField from '@mui/material/TextField'
 import AuthLayout from '../shared/components/AuthLayout.jsx'
-import { useForm } from '../shared/hooks/useForm.js'
-import { validateEmail } from '../shared/utils/validators.js'
+import { useForm } from '../shared/hooks/useForm.jsx'
+import { validateEmail } from '../shared/utils/validators.jsx'
 
 const validate = (v) => ({ email: validateEmail(v.email) })
 

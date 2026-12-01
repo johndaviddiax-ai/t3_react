@@ -5,11 +5,12 @@ import Typography from '@mui/material/Typography'
 import ShoppingBagIcon from '@mui/icons-material/ShoppingBag'
 import StarIcon from '@mui/icons-material/Star'
 import FavoriteIcon from '@mui/icons-material/Favorite'
+import { useAuth } from '../../shared/auth/useAuth.jsx'
 import DashboardLayout from '../../shared/components/DashboardLayout.jsx'
 import ProductCard from '../../shared/components/ProductCard.jsx'
 import StatCard from '../../shared/components/StatCard.jsx'
 import StatusChip from '../../shared/components/StatusChip.jsx'
-import { formatPrice, products } from '../../shared/data/products.js'
+import { formatPrice, products } from '../../shared/data/products.jsx'
 
 const orders = [
   { id: '#1042', detail: 'Brownie de chocolate x2', total: 17000, status: 'En camino' },
@@ -17,11 +18,13 @@ const orders = [
   { id: '#1031', detail: 'Galletas con chips', total: 12000, status: 'Entregado' },
 ]
 
-export const DashboardCliente = () => (
+export const DashboardCliente = () => {
+  const { user } = useAuth()
+  return (
   <DashboardLayout role="cliente">
     <Box component="section" id="resumen" sx={{ mb: 5 }}>
       <Typography variant="h4" component="h1" gutterBottom>
-        Hola, Camila
+        Hola, {user.name.split(' ')[0]}
       </Typography>
       <Typography color="text.secondary" sx={{ mb: 3 }}>
         Aquí tienes el resumen de tu cuenta.
@@ -85,5 +88,6 @@ export const DashboardCliente = () => (
       </Grid>
     </Box>
   </DashboardLayout>
-)
+  )
+}
 export default DashboardCliente

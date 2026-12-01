@@ -16,8 +16,8 @@ import CardGiftcardIcon from '@mui/icons-material/CardGiftcard'
 import Appbar from '../shared/components/Appbar.jsx'
 import Footer from '../shared/components/Footer.jsx'
 import ProductCard from '../shared/components/ProductCard.jsx'
-import { candyTones } from '../shared/theme.js'
-import { categories, products } from '../shared/data/products.js'
+import { candyTones } from '../shared/theme.jsx'
+import { categories, products } from '../shared/data/products.jsx'
 
 const features = [
   { title: 'Ingredientes de calidad', text: 'Chocolate real, mantequilla y frutas naturales.', Icon: VerifiedIcon },
@@ -43,8 +43,26 @@ const SectionTitle = ({ title, text }) => (
 
 export const Landing = () => (
   <>
+    <Box
+      component="a"
+      href="#contenido"
+      sx={{
+        position: 'absolute',
+        left: 8,
+        top: -48,
+        zIndex: 2000,
+        px: 2,
+        py: 1,
+        borderRadius: 1,
+        bgcolor: 'primary.main',
+        color: 'primary.contrastText',
+        '&:focus': { top: 8 },
+      }}
+    >
+      Saltar al contenido
+    </Box>
     <Appbar />
-    <main>
+    <main id="contenido">
       <Box component="section" sx={{ py: { xs: 6, md: 10 } }}>
         <Container maxWidth="lg">
           <Grid container spacing={6} alignItems="center">

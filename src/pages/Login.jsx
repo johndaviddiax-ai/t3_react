@@ -1,4 +1,6 @@
-import { Link as RouterLink } from 'react-router-dom'
+import { useState } from 'react'
+import { Link as RouterLink, Navigate, useLocation, useNavigate } from 'react-router-dom'
+import Alert from '@mui/material/Alert'
 import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
 import Checkbox from '@mui/material/Checkbox'
@@ -8,8 +10,11 @@ import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
 import AuthLayout from '../shared/components/AuthLayout.jsx'
 import PasswordField from '../shared/components/PasswordField.jsx'
-import { useForm } from '../shared/hooks/useForm.js'
-import { validateEmail, validateRequired } from '../shared/utils/validators.js'
+import RoleSelector from '../shared/components/RoleSelector.jsx'
+import { useAuth } from '../shared/auth/useAuth.jsx'
+import { dashboardPath } from '../shared/auth/paths.jsx'
+import { useForm } from '../shared/hooks/useForm.jsx'
+import { validateEmail, validateRequired } from '../shared/utils/validators.jsx'
 
 const validate = (v) => ({
   email: validateEmail(v.email),
@@ -17,18 +22,31 @@ const validate = (v) => ({
 })
 
 export const Login = () => {
+  const { user, login } = useAuth()
+  const navigate = useNavigate()
+  const state = useLocation().state ?? {}
+  const [loginError, setLoginError] = useState('')
   const { values, errors, handleChange, handleBlur, handleSubmit } = useForm(
-    { email: '', password: '', remember: false },
+    { role: state.role ?? 'cliente', email: state.email ?? '', password: '', remember: false },
     validate,
   )
 
-  // Esqueleto: aquí iría la llamada al backend.
-  const onValid = () => {}
+  if (user) return <Navigate to={dashboardPath(user.role)} replace />
+
+    const onValid = async (data) => {
+    const result = await login(data)
+    if (result.ok) return navigate(dashboardPath(result.user.role), { replace: true })
+    // Sin cuenta: se envía al registro con los datos ya escritos.
+    if (result.code === 'not_found') {
+      return navigate('/register', { state: { email: data.email, role: data.role, notFound: true } })
+    }
+    setLoginError(result.error)
+  }
 
   return (
     <AuthLayout
       title="Iniciar sesión"
-      subtitle="Bienvenido de nuevo, te extrañábamos."
+      subtitle="Elige tu tipo de cuenta e ingresa tus datos."
       footer={
         <>
           <Typography variant="body2">
@@ -38,19 +56,18 @@ export const Login = () => {
             </Link>
           </Typography>
           <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
-            Demo del panel:{' '}
-            <Link component={RouterLink} to="/dashboard/cliente" underline="always">
-              Cliente
-            </Link>
-            {' · '}
-            <Link component={RouterLink} to="/dashboard/admin" underline="always">
-              Administrador
-            </Link>
+            Demo cliente: cliente@dulceantojo.com / Cliente123
+          </Typography>
+          <Typography variant="body2" color="text.secondary">
+            Demo admin: admin@dulceantojo.com / Admin123
           </Typography>
         </>
       }
     >
       <Box component="form" noValidate onSubmit={handleSubmit(onValid)} sx={{ display: 'grid', gap: 2 }}>
+        {state.registered && <Alert severity="success">Cuenta creada. Ahora inicia sesión.</Alert>}
+        {loginError && <Alert severity="error">{loginError}</Alert>}
+        <RoleSelector value={values.role} onChange={handleChange} />
         <TextField
           label="Correo electrónico"
           name="email"
